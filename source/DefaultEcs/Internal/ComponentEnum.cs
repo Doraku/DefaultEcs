@@ -93,12 +93,15 @@ namespace DefaultEcs.Internal
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Clear() => _bitArray.Fill(0u);
 
-        public override unsafe string ToString()
+        public override string ToString()
         {
-            fixed (uint* bits = _bitArray)
+            int length = _bitArray?.Length ?? 0;
+            while (length > 0 && _bitArray[length - 1] == 0u)
             {
-                return new string((char*)bits, 0, (_bitArray?.Length ?? 0) * 2);
+                --length;
             }
+
+            return string.Join(".", (_bitArray ?? EmptyArray<uint>.Value).Take(length).Select(b => b.ToString("X8")));
         }
 
         #endregion

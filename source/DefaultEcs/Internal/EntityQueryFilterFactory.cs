@@ -34,7 +34,7 @@ namespace DefaultEcs.Internal
             withEitherFilters = withEitherFilters?.ToList();
             withoutEitherFilters = withoutEitherFilters?.ToList();
 
-            string key = $"{withFilter} {withoutFilter} {string.Join(" ", withEitherFilters ?? Enumerable.Empty<ComponentEnum>())} {string.Join(" ", withoutEitherFilters ?? Enumerable.Empty<ComponentEnum>())}";
+            string key = $"{withFilter}|{withoutFilter}|{string.Join(",", withEitherFilters ?? Enumerable.Empty<ComponentEnum>())}|{string.Join(",", withoutEitherFilters ?? Enumerable.Empty<ComponentEnum>())}";
             Predicate<ComponentEnum> filter;
 
             lock (_filters)
